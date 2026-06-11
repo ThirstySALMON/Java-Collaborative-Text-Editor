@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.Menu?>
+<?import javafx.scene.control.MenuBar?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.SeparatorMenuItem?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.Tooltip?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="700.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.userclientfx.communication.EditorController">
+    <top>
+        <VBox BorderPane.alignment="CENTER">
+            <children>
+                <MenuBar>
+                    <menus>
+                        <Menu mnemonicParsing="false" text="File">
+                            <items>
+                                <MenuItem mnemonicParsing="false" onAction="#handleExport" text="Export..." />
+                                <SeparatorMenuItem mnemonicParsing="false" />
+                                <MenuItem mnemonicParsing="false" onAction="#handleExit" text="Exit" />
+                            </items>
+                        </Menu>
+
+                        <Menu mnemonicParsing="false" text="Help">
+                            <items>
+                                <MenuItem mnemonicParsing="false" onAction="#handleAbout" text="About" />
+                            </items>
+                        </Menu>
+                    </menus>
+                </MenuBar>
+                <HBox alignment="CENTER_LEFT" spacing="10.0" style="-fx-background-color: #f0f0f0; -fx-border-color: #cccccc; -fx-border-width: 0 0 1 0;">
+                    <children>
+                        <Label text="Collaborative Text Editor">
+                            <font>
+                                <Font size="14.0" />
+                            </font>
+                        </Label>
+                    </children>
+                    <padding>
+                        <Insets bottom="5.0" left="10.0" right="10.0" top="5.0" />
+                    </padding>
+                </HBox>
+            </children>
+        </VBox>
+    </top>
+    <center>
+        <TextArea fx:id="documentTextArea" prefHeight="400.0" prefWidth="600.0" wrapText="true" BorderPane.alignment="CENTER">
+            <font>
+                <Font name="Consolas" size="14.0" />
+            </font>
+        </TextArea>
+    </center>
+    <right>
+        <VBox prefHeight="600.0" prefWidth="250.0" style="-fx-background-color: #f5f5f5; -fx-border-color: #cccccc; -fx-border-width: 0 0 0 1;" BorderPane.alignment="CENTER">
+            <children>
+                <VBox spacing="5.0">
+                    <children>
+                        <Label style="-fx-font-weight: bold;" text="Sharing">
+                            <font>
+                                <Font size="14.0" />
+                            </font>
+                        </Label>
+                        <VBox spacing="3.0" style="-fx-border-color: #e0e0e0; -fx-border-radius: 5; -fx-background-color: white; -fx-background-radius: 5;">
+                            <children>
+                                <Label text="Editor Code:" />
+                                <HBox spacing="5.0">
+                                    <children>
+                                        <TextField fx:id="editorCodeField" editable="false" prefHeight="30.0" prefWidth="160.0" promptText="Editor code" />
+                                        <Button fx:id="copyEditorCodeButton" mnemonicParsing="false" onAction="#handleCopyEditorCode" prefHeight="30.0" text="Copy">
+                                            <tooltip>
+                                                <Tooltip text="Copy to clipboard" />
+                                            </tooltip>
+                                        </Button>
+                                    </children>
+                                </HBox>
+                            </children>
+                            <padding>
+                                <Insets bottom="8.0" left="8.0" right="8.0" top="8.0" />
+                            </padding>
+                        </VBox>
+                        <VBox spacing="3.0" style="-fx-border-color: #e0e0e0; -fx-border-radius: 5; -fx-background-color: white; -fx-background-radius: 5;">
+                            <children>
+                                <Label text="Viewer Code:" />
+                                <HBox spacing="5.0">
+                                    <children>
+                                        <TextField fx:id="viewerCodeField" editable="false" prefHeight="30.0" prefWidth="160.0" promptText="Viewer code" />
+                                        <Button fx:id="copyViewerCodeButton" mnemonicParsing="false" onAction="#handleCopyViewerCode" prefHeight="30.0" text="Copy">
+                                            <tooltip>
+                                                <Tooltip text="Copy to clipboard" />
+                                            </tooltip>
+                                        </Button>
+                                    </children>
+                                </HBox>
+                            </children>
+                            <padding>
+                                <Insets bottom="8.0" left="8.0" right="8.0" top="8.0" />
+                            </padding>
+                        </VBox>
+                    </children>
+                    <padding>
+                        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                    </padding>
+                </VBox>
+            <VBox spacing="5.0">
+               <children>
+                  <Label style="-fx-font-weight: bold;" text="Viewer Count">
+                     <font>
+                        <Font size="14.0" />
+                     </font>
+                  </Label>
+                  <VBox spacing="3.0" style="-fx-border-color: #e0e0e0; -fx-border-radius: 5; -fx-background-color: white; -fx-background-radius: 5;">
+                     <children>
+                        <HBox spacing="5.0">
+                           <children>
+                              <TextField fx:id="viewercountfield" editable="false" prefHeight="25.0" prefWidth="218.0" promptText="Viewer Count" />
+                           </children>
+                        </HBox>
+                     </children>
+                     <padding>
+                        <Insets bottom="8.0" left="8.0" right="8.0" top="8.0" />
+                     </padding>
+                  </VBox>
+               </children>
+               <padding>
+                  <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+               </padding>
+            </VBox>
+
+                <VBox prefHeight="370.0" prefWidth="249.0" spacing="5.0" VBox.vgrow="ALWAYS">
+                    <children>
+                        <Label style="-fx-font-weight: bold;" text="Active Users">
+                            <font>
+                                <Font size="14.0" />
+                            </font>
+                        </Label>
+                        <ListView fx:id="activeUsersListView" prefHeight="260.0" prefWidth="229.0" VBox.vgrow="ALWAYS" />
+                    </children>
+                    <padding>
+                        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                    </padding>
+                </VBox>
+
+                <VBox spacing="5.0">
+                    <children>
+                        <Label text="Connection Status:" />
+                        <HBox alignment="CENTER_LEFT" spacing="5.0">
+                            <children>
+                                <Label fx:id="connectionStatusLabel" style="-fx-text-fill: green;" text="Connected" />
+                            </children>
+                        </HBox>
+                    </children>
+                    <padding>
+                        <Insets bottom="10.0" left="10.0" right="10.0" top="0.0" />
+                    </padding>
+                </VBox>
+            </children>
+        </VBox>
+    </right>
+    <bottom>
+        <HBox alignment="CENTER_LEFT" spacing="10.0" style="-fx-background-color: #f0f0f0; -fx-border-color: #cccccc; -fx-border-width: 1 0 0 0;" BorderPane.alignment="CENTER">
+            <children>
+                <Label text="Cursor Position:" />
+                <Label fx:id="cursorPositionLabel" text="Line 1, Column 1" />
+            </children>
+            <padding>
+                <Insets bottom="5.0" left="10.0" right="10.0" top="5.0" />
+            </padding>
+        </HBox>
+    </bottom>
+</BorderPane>

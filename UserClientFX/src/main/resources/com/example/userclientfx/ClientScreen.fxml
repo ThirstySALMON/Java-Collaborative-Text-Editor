@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="383.0" prefWidth="800.0" style="-fx-background-color: #f5f5f5;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.userclientfx.communication.ClientController">
+   <children>
+      <VBox alignment="CENTER" layoutX="11.0" prefHeight="379.0" prefWidth="779.0" spacing="30.0">
+         <children>
+            <Label text="Collaborative Text Editor" textAlignment="CENTER">
+               <font>
+                  <Font name="System Bold" size="24.0" />
+               </font>
+            </Label>
+
+            <!-- Additional Image Placeholders -->
+            <HBox alignment="CENTER" spacing="135.0">
+               <children>
+                  <ImageView fx:id="newfile" fitHeight="120.0" fitWidth="120.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <!-- Replace with your actual image path -->
+                        <Image url="@../../../images/newfile.png" />
+                     </image>
+                  </ImageView>
+                  <ImageView fx:id="browse" fitHeight="120.0" fitWidth="120.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <!-- Replace with your actual image path -->
+                        <Image url="@../../../images/browse.png" />
+                     </image>
+                  </ImageView>
+      
+                  <!-- Logo/Image Placeholder 1 -->
+                  <ImageView fx:id="join" fitHeight="120.0" fitWidth="120.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <!-- Replace this with your actual image path -->
+                        <Image url="@../../../images/join.png" />
+                     </image>
+                  </ImageView>
+               </children>
+            </HBox>
+
+            <VBox alignment="CENTER" spacing="15.0">
+               <children>
+                  <HBox alignment="CENTER" prefHeight="51.0" prefWidth="739.0" spacing="10.0">
+                     <children>
+                        <Button fx:id="newDocumentButton" mnemonicParsing="false" onAction="#handleNewDocument" prefHeight="68.0" prefWidth="228.0" style="-fx-background-color: #2196F3; -fx-text-fill: white; -fx-background-radius: 5;" text="New Document">
+                           <font>
+                              <Font size="16.0" />
+                           </font>
+                        </Button>
+      
+                        <Button fx:id="browseButton" mnemonicParsing="false" onAction="#handleBrowse" prefHeight="70.0" prefWidth="241.0" style="-fx-background-color: #4CAF50; -fx-text-fill: white; -fx-background-radius: 5;" text="Import File">
+                           <font>
+                              <Font size="16.0" />
+                           </font>
+                        </Button>
+      
+                        <VBox alignment="CENTER" spacing="10.0">
+                           <children>
+                              <TextField fx:id="sessionCodeField" prefHeight="30.0" prefWidth="120.0" promptText="Enter code" />
+                              <Button fx:id="joinSessionButton" mnemonicParsing="false" onAction="#handleJoinSession" prefHeight="50.0" prefWidth="200.0" style="-fx-background-color: #FF9800; -fx-text-fill: white; -fx-background-radius: 5;" text="Join Session">
+                                 <font>
+                                    <Font size="16.0" />
+                                 </font>
+                              </Button>
+                           </children>
+                        </VBox>
+                     </children>
+                  </HBox>
+               </children>
+            </VBox>
+         </children>
+         <padding>
+            <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+         </padding>
+      </VBox>
+   </children>
+</AnchorPane>

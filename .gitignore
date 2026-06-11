@@ -1,0 +1,22 @@
+# Build output
+target/
+build/
+out/
+*.class
+
+# IntelliJ / IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Maven wrapper jar is kept; ignore local maven config only
+.mvn/timing.properties
